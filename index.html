@@ -275,13 +275,29 @@ html.is-embedded body{background:transparent}
 .share-cta{display:inline-flex;align-items:center;gap:10px;background:#233dff;color:#fff;padding:14px 26px;border-radius:100px;border:2px solid #0a0a0a;font-weight:700;font-size:13px;letter-spacing:.02em;transition:background .25s,transform .25s;min-height:48px}
 .share-cta:hover{background:#1a2ecc;transform:translateY(-2px)}
 .share-cta::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;flex-shrink:0;}
-.share-portraits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:clamp(40px,5vw,72px)}
-.share-portrait{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#222;display:block}
-.share-portrait img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.share-portrait:hover img{transform:scale(1.05)}
-.share-portrait .lbl{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);color:#0a0a0a;padding:8px 12px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.08em;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
-@media (max-width:880px){.share-head{grid-template-columns:1fr;gap:8px}.share-portraits{grid-template-columns:1fr 1fr}.share-intro{order:-1}}
-@media (max-width:520px){.share-portraits{grid-template-columns:1fr}}
+.story-reel-wrap{margin-bottom:clamp(40px,5vw,72px)}
+.story-reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 0 8px}
+.story-reel::-webkit-scrollbar{display:none}
+.story-card{position:relative;flex:0 0 clamp(228px,21vw,264px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0a0a0a;scroll-snap-align:start;padding:0;display:block;text-align:left;color:#fff;transition:transform .3s}
+.story-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.story-card:hover{transform:translateY(-4px)}
+.story-card:hover img{transform:scale(1.04)}
+.story-card:active{transform:translateY(-1px) scale(.99)}
+.story-card:focus-visible{outline:3px solid #233dff;outline-offset:3px}
+.story-card .video-play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .25s;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.story-card:hover .video-play{transform:translate(-50%,-50%) scale(1.1)}
+.story-card--yt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 45%,rgba(0,0,0,.66));z-index:1}
+.story-card .lbl{position:absolute;z-index:3;left:16px;bottom:16px;background:#fff;color:#0a0a0a;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(0,0,0,.08)}
+.story-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.story-nav button{width:48px;height:48px;border-radius:50%;border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,transform .2s}
+.story-nav button:hover:not(:disabled){background:#233dff;border-color:#233dff;color:#fff;transform:translateY(-2px)}
+.story-nav button:active:not(:disabled){transform:translateY(0)}
+.story-nav button:focus-visible{outline:3px solid #233dff;outline-offset:3px}
+.story-nav button:disabled{opacity:.3;cursor:default}
+@media (max-width:700px){.story-card{flex-basis:min(68vw,264px)}.story-nav{display:none}}
+@media (hover:none){.story-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.story-card,.story-card img,.story-card .video-play{transition:none}.story-card:hover,.story-card:hover img{transform:none}}
+@media (max-width:880px){.share-head{grid-template-columns:1fr;gap:8px}.share-intro{order:-1}}
 
 .submit-block{background:#f5efe3;border-radius:18px;padding:clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,4vw,48px);align-items:start}
 .submit-block .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:#233dff;margin-bottom:14px;display:block}
@@ -799,22 +815,18 @@ body p,.hero-tagline,.mission-slide p,.intro-stories-slide .body,.stories-intro 
 .intro-stories-dot.active::before{background:#fff!important;}
 .live-cta{display:none!important;}
 
-/* Share story cards become video/story features */
 .share{background:#fff!important;}
-.share-portrait{aspect-ratio:16/10!important;border-radius:24px!important;}
-.share-portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.62));z-index:1;}
-.share-portrait img{position:relative;z-index:0;}
-.share-portrait .lbl{z-index:2;left:18px!important;bottom:18px!important;background:#fff!important;color:var(--hmc-text)!important;border:1px solid rgba(0,0,0,.08)!important;padding:9px 16px!important;font-size:13px!important;letter-spacing:.06em!important;border-radius:999px!important;}
-.share-portrait .video-play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .25s;pointer-events:none;}
-.share-portrait:hover .video-play{transform:translate(-50%,-50%) scale(1.1);}
+
 
 /* Video modal */
-#videoModal{position:fixed;inset:0;z-index:50000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:20px;}
+#videoModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:20px;}
 #videoModal.open{display:flex;}
 #videoModal iframe{width:100%;max-width:90vw;aspect-ratio:16/9;border:none;border-radius:8px;}
-#videoModal .video-close{position:absolute;top:20px;right:20px;width:44px;height:44px;background:#fff;border:none;border-radius:50%;cursor:pointer;font-size:24px;color:#000;display:flex;align-items:center;justify-content:center;z-index:50001;}
+#videoModal iframe[hidden],#videoModal video[hidden]{display:none;}
+#videoModal video{height:min(88vh,calc(92vw * 16 / 9));max-height:88vh;aspect-ratio:9/16;max-width:92vw;background:#000;border-radius:20px;}
+#videoModal .video-close{position:absolute;top:20px;right:20px;width:44px;height:44px;background:#fff;border:none;border-radius:50%;cursor:pointer;font-size:24px;color:#000;display:flex;align-items:center;justify-content:center;z-index:100001;}
 #videoModal .video-close:hover{background:#ccc;}
-.share-portrait img{object-position:center top;}
+#videoModal .video-close:focus-visible{outline:3px solid #233dff;outline-offset:3px;}
 
 /* Resources: no copied ASICS headline, HMC text black */
 .resources{background:#fff!important;color:var(--hmc-text)!important;}
@@ -1126,28 +1138,54 @@ html.has-custom-cursor body.story-open,html.has-custom-cursor body.story-open *{
         <a class="share-cta" href="#submit-form">Share your story</a>
       </div>
     </div>
-    <div class="share-portraits rise-on-scroll">
-      <a class="share-portrait" href="#" data-video-id="rqvXX6dCviM" aria-label="Watch Dave Helem and Chelley Chelle on YouTube">
-        <img src="https://img.youtube.com/vi/rqvXX6dCviM/maxresdefault.jpg" alt="Dave Helem and Chelley Chelle" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/rqvXX6dCviM/sddefault.jpg'">
-        <span class="video-play" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.92)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
-        <span class="lbl">Dave Helem &amp; Chelley Chelle</span>
-      </a>
-      <a class="share-portrait" href="#" data-video-id="8hcPxXhJlH8" aria-label="Watch Kaiya on YouTube">
-        <img src="https://img.youtube.com/vi/8hcPxXhJlH8/hqdefault.jpg" alt="Kaiya" loading="lazy" decoding="async">
-        <span class="video-play" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.92)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+    <div class="story-reel-wrap rise-on-scroll">
+      <div class="story-reel" id="storyReel" role="region" aria-label="Community stories, scroll sideways for more">
+      <button type="button" class="story-card" data-video-src="assets/video/stories/dave-chelley-mindset.mp4" aria-label="Play: Dave Helem and Chelley Chelle on mindset">
+        <img src="assets/video/stories/dave-chelley-mindset.jpg" width="540" height="960" alt="Dave Helem and Chelley Chelle standing outside in Inglewood" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card" data-video-src="assets/video/stories/latrice.mp4" aria-label="Play: Latrice">
+        <img src="assets/video/stories/latrice.jpg" width="540" height="960" alt="Latrice in a community interview" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card" data-video-src="assets/video/stories/dave-helem.mp4" aria-label="Play: Dave Helem">
+        <img src="assets/video/stories/dave-helem.jpg" width="540" height="960" alt="Dave Helem, Health Matters Clinic Board Co-Chair, in a community interview" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card" data-video-src="assets/video/stories/chelley-chelle.mp4" aria-label="Play: Chelley Chelle">
+        <img src="assets/video/stories/chelley-chelle.jpg" width="540" height="960" alt="Chelley Chelle in a community interview" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card" data-video-src="assets/video/stories/community-group.mp4" aria-label="Play: the community saying I am unstoppable">
+        <img src="assets/video/stories/community-group.jpg" width="540" height="960" alt="Community members outside the Curtis Tucker Center for Community Wellness saying they are unstoppable" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card" data-video-src="assets/video/stories/community-montage.mp4" aria-label="Play: a community montage, I am unstoppable">
+        <img src="assets/video/stories/community-montage.jpg" width="540" height="960" alt="Community members saying they are unstoppable" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card story-card--yt" data-video-id="8hcPxXhJlH8" aria-label="Play: Kaiya">
+        <img src="https://img.youtube.com/vi/8hcPxXhJlH8/hqdefault.jpg" width="480" height="360" alt="Kaiya" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
         <span class="lbl">Kaiya</span>
-      </a>
-      <a class="share-portrait" href="#" data-video-id="h1zZodWz4uo" aria-label="Watch Issa Rae and Spencer Paysinger on YouTube">
-        <img src="https://img.youtube.com/vi/h1zZodWz4uo/hqdefault.jpg" alt="Issa Rae and Spencer Paysinger" loading="lazy" decoding="async">
-        <span class="video-play" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.92)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
+      </button>
+      <button type="button" class="story-card story-card--yt" data-video-id="h1zZodWz4uo" aria-label="Play: Issa Rae and Spencer Paysinger">
+        <img src="https://img.youtube.com/vi/h1zZodWz4uo/hqdefault.jpg" width="480" height="360" alt="Issa Rae and Spencer Paysinger" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
         <span class="lbl">Issa Rae &amp; Spencer Paysinger</span>
-      </a>
+      </button>
+      </div>
+      <div class="story-nav" aria-hidden="false">
+        <button type="button" id="storyPrev" aria-label="Previous stories"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" id="storyNext" aria-label="Next stories"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
 
     <!-- Video Modal -->
-    <div id="videoModal">
-      <button class="video-close">&times;</button>
-      <iframe id="videoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <div id="videoModal" role="dialog" aria-modal="true" aria-label="Story video">
+      <button class="video-close" type="button" aria-label="Close video">&times;</button>
+      <video id="videoPlayer" controls playsinline preload="none" hidden></video>
+      <iframe id="videoFrame" title="Story video" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
     </div>
 
     <div class="submit-block rise-on-scroll" id="submit-form">
@@ -1958,32 +1996,68 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.cl
   // Both mission and intro-stories now use auto-advance timers (scroll-driven was broken with 100vh sections).
 })();
 
-// ==================== VIDEO MODAL ====================
+// ==================== VIDEO MODAL + STORY REEL ====================
 (function(){
   const modal = document.getElementById('videoModal');
   const videoFrame = document.getElementById('videoFrame');
-  const closeBtn = document.querySelector('.video-close');
+  const player = document.getElementById('videoPlayer');
+  const closeBtn = modal.querySelector('.video-close');
+  const reel = document.getElementById('storyReel');
+  const prev = document.getElementById('storyPrev');
+  const next = document.getElementById('storyNext');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastCard = null;
 
-  document.querySelectorAll('[data-video-id]').forEach(card => {
-    card.addEventListener('click', (e) => {
-      e.preventDefault();
-      const videoId = card.getAttribute('data-video-id');
-      videoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-      modal.classList.add('open');
-    });
-  });
-
-  closeBtn.addEventListener('click', () => {
-    modal.classList.remove('open');
-    videoFrame.src = '';
-  });
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.classList.remove('open');
-      videoFrame.src = '';
+  function openCard(card){
+    lastCard = card;
+    const src = card.getAttribute('data-video-src');
+    const id = card.getAttribute('data-video-id');
+    if (src) {
+      videoFrame.hidden = true; videoFrame.src = '';
+      player.hidden = false; player.src = src;
+      const p = player.play(); if (p && p.catch) p.catch(function(){});
+    } else if (id) {
+      player.hidden = true; player.removeAttribute('src'); player.load();
+      videoFrame.hidden = false;
+      videoFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
     }
+    modal.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeModal(){
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    player.pause(); player.removeAttribute('src'); player.load(); player.hidden = true;
+    videoFrame.src = ''; videoFrame.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lastCard) lastCard.focus();
+  }
+
+  document.querySelectorAll('.story-card').forEach(function(card){
+    card.addEventListener('click', function(){ openCard(card); });
   });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeModal(); }
+    else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+  });
+
+  if (reel && prev && next) {
+    function step(){ const c = reel.querySelector('.story-card'); return c ? (c.getBoundingClientRect().width + 18) * 2 : 300; }
+    function update(){
+      const max = reel.scrollWidth - reel.clientWidth - 2;
+      prev.disabled = reel.scrollLeft <= 2;
+      next.disabled = reel.scrollLeft >= max;
+    }
+    prev.addEventListener('click', function(){ reel.scrollBy({left: -step(), behavior: reduce ? 'auto' : 'smooth'}); });
+    next.addEventListener('click', function(){ reel.scrollBy({left: step(), behavior: reduce ? 'auto' : 'smooth'}); });
+    reel.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update, {passive:true});
+    update();
+  }
 })();
 
 // ==================== RESOURCES FILTER ====================
