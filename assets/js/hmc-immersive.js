@@ -172,11 +172,17 @@
     '.digital-companion-title', '.report-title', '.supporters-title',
     '.facilitator-title'
   ];
+  // The titles also carry .rise-on-scroll (CSS translateY(28px) until visible). Without an
+  // explicit y here, GSAP reads that 28px and keeps it, which pushes every title down onto
+  // the paragraph below it. Pin y to 0, drop the CSS transition so scrub is not delayed,
+  // and skip the sideways drift on narrow screens where it causes horizontal overflow.
+  var narrowScreen = window.matchMedia('(max-width: 820px)').matches;
   driftTitles.forEach(function (sel) {
     var el = document.querySelector(sel);
     if (!el) return;
-    gsap.fromTo(el, { x: -24 }, {
-      x: 24, ease: 'none',
+    if (narrowScreen) { gsap.set(el, { y: 0, x: 0, clearProps: 'transform' }); return; }
+    gsap.fromTo(el, { x: -24, y: 0, transition: 'none' }, {
+      x: 24, y: 0, ease: 'none',
       scrollTrigger: {
         trigger: el.closest('section') || el,
         start: 'top bottom', end: 'bottom top', scrub: true
