@@ -1148,22 +1148,6 @@ html.has-custom-cursor body.story-open,html.has-custom-cursor body.story-open *{
         <img src="assets/video/stories/latrice.jpg" width="540" height="960" alt="Latrice in a community interview" loading="lazy" decoding="async">
         <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
       </button>
-      <button type="button" class="story-card" data-video-src="assets/video/stories/dave-helem.mp4" aria-label="Play: Dave Helem">
-        <img src="assets/video/stories/dave-helem.jpg" width="540" height="960" alt="Dave Helem, Health Matters Clinic Board Co-Chair, in a community interview" loading="lazy" decoding="async">
-        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
-      </button>
-      <button type="button" class="story-card" data-video-src="assets/video/stories/chelley-chelle.mp4" aria-label="Play: Chelley Chelle">
-        <img src="assets/video/stories/chelley-chelle.jpg" width="540" height="960" alt="Chelley Chelle in a community interview" loading="lazy" decoding="async">
-        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
-      </button>
-      <button type="button" class="story-card" data-video-src="assets/video/stories/community-group.mp4" aria-label="Play: the community saying I am unstoppable">
-        <img src="assets/video/stories/community-group.jpg" width="540" height="960" alt="Community members outside the Curtis Tucker Center for Community Wellness saying they are unstoppable" loading="lazy" decoding="async">
-        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
-      </button>
-      <button type="button" class="story-card" data-video-src="assets/video/stories/community-montage.mp4" aria-label="Play: a community montage, I am unstoppable">
-        <img src="assets/video/stories/community-montage.jpg" width="540" height="960" alt="Community members saying they are unstoppable" loading="lazy" decoding="async">
-        <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
-      </button>
       <button type="button" class="story-card story-card--yt" data-video-id="8hcPxXhJlH8" aria-label="Play: Kaiya">
         <img src="https://img.youtube.com/vi/8hcPxXhJlH8/hqdefault.jpg" width="480" height="360" alt="Kaiya" loading="lazy" decoding="async">
         <span class="video-play" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.94)"/><polygon points="19,16 36,24 19,32" fill="#0a0a0a"/></svg></span>
@@ -2051,6 +2035,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.cl
       const max = reel.scrollWidth - reel.clientWidth - 2;
       prev.disabled = reel.scrollLeft <= 2;
       next.disabled = reel.scrollLeft >= max;
+      var nav = prev.parentElement; if (nav) nav.style.display = (reel.scrollWidth <= reel.clientWidth + 2) ? 'none' : '';
     }
     prev.addEventListener('click', function(){ reel.scrollBy({left: -step(), behavior: reduce ? 'auto' : 'smooth'}); });
     next.addEventListener('click', function(){ reel.scrollBy({left: step(), behavior: reduce ? 'auto' : 'smooth'}); });
